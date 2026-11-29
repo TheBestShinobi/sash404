@@ -1,4 +1,5 @@
 ﻿default preferences.text_cps = 50
+define custom_font = "fonts/Lato-Regular.ttf"
 
 transform half_size: 
     zoom 0.5 #adjust as required
@@ -13,6 +14,8 @@ transform sash_display:
 
 init python:
 
+    style.say_dialogue.font = custom_font
+    style.say_label.font = custom_font
     renpy.music.register_channel("bg_noise")
 
     def typewriter(event, interact=True, fileName="A3.ogg", **kwargs):
@@ -26,19 +29,29 @@ init python:
     # GUI usually goes on 'screens'
     config.layers = ['background', 'master', 'foreground', 'characters', 'transient', 'screens', 'sash_layer', 'overlay']
 
-define sash = Character("Sash", callback=typewriter, who_ypos=-20, namebox_xpos=1200, color="DB4646")
+# sash namebox_xpos=1200
+define sash = Character("Sash", callback=typewriter, who_ypos=-20, color="9E1E1E")
 define tai = Character("Tai", callback=typewriter, cb_fileName="B2.ogg", who_ypos=-20, color="2E4A32")
 define unknownTai = Character("???", callback=typewriter, cb_fileName="B2.ogg", who_ypos=-20, color="2E4A32")
 define fan = Character("Fan", callback=typewriter, cb_fileName="B5.ogg", who_ypos=-20, color="383838")
 define narrator = Character("", callback=typewriter, cb_fileName="B4.ogg", who_ypos=-20)
 
+image phone = "sash_phone_cg.png"
+image tai_recording = "tai phone.png"
+image tai_recording_look = "tai phone_looking_at_phone_cg.png"
+image tai_blocking_door = "tai block_door_cg.png"
+image half_black = "#00000088"
+image full_black = "#000000"
+image vignette:
+    "vignette.png"
+    zoom 1.7
+
 # GAME START
 label start:
 
-    # TODO: replace the greenroom png with the new notif cg and reveal sash later
-    # scene notifications
-
     scene greenroom
+    show half_black
+    show phone at center with dissolve
     show sash irritated onlayer sash_layer at sash_display
 
     play audio "Notification Ding.mp3" volume 0.5
@@ -71,7 +84,7 @@ label start:
 
     show sash sussed_out onlayer sash_layer at sash_display
     unknownTai "Hey,{w=0.2} remember me?"
-    $ renpy.music.set_volume(0.75,channel="bg_noise")
+    $ renpy.music.set_volume(0.3,channel="bg_noise")
     play audio "heartbeat.ogg" volume 0.75
 
     show sash too_smilely onlayer sash_layer at sash_display
@@ -113,6 +126,7 @@ label start:
 
     scene hallway with fade
     show sash mad onlayer sash_layer at sash_display
+    play audio "footsteps.ogg" volume 0.2 fadeout 3.0
     sash "{cps=30}...{/cps}"
 
     narrator "*tap,{w=0.1} tap*" with vpunch
@@ -126,12 +140,15 @@ label start:
 
 # TODO: display selfie CG here
     hide sash confused_smile onlayer sash_layer
-    # scene selfie
+    show half_black
+    # TODO: show sash_selfie with dissolve
     sash "Sure thing! Three, two, one..."
     play audio "Camera Click.mp3"
     fan "Thanks!{w=0.3} You rock!"
     sash "No problem. Make sure to catch my next stream!"
     fan "Will do! See you, Sash!"
+    hide half_black
+    # TODO: hide sash_selfie with dissolve
 
     # scene hallway with dissolve
     show sash extra onlayer sash_layer at sash_display
@@ -142,33 +159,29 @@ label start:
     play audio "Door Open.mp3"
 
     scene greenroom with fade
-    show tai neutral_closed_mouth at center, half_size, with dissolve:
-        ypos 1.1
+    show tai couch_smile at center
     show sash confused_smile onlayer sash_layer at sash_display
-    # TODO: replace all of the below until the CG with new Tai sprites
 
     sash "So,{w=0.2} um,{w=0.2} how have you been?"
-    show tai neutral
+    show tai couch_smile_talking
     tai "Okay.{w=0.5} Nothing compared to {i}you{/i},{w=0.2} though.{w=0.5} Seems like you got a pretty nice life."
-    show tai neutral
+    show tai couch_smile
     show sash confused_smile onlayer sash_layer at sash_display
     sash "Yeah...{w=0.5} Um,{w=0.2} can you believe all of this?"
     sash "To think it all started with a high school gaming club is crazy."
-    show tai neutral_closed_mouth
+    show tai couch_smile
     tai "{cps=20}{i}Our{/i}{/cps} high school gaming club."
     tai "I taught you SnailBlasterz...{w=0.5} That was your whole thing when you started streaming."
     show sash mad onlayer sash_layer at sash_display
     sash "That was a long time ago.{w=0.5} I think my career is beyond SnailBlasterz now."
-    show tai neutral
+    show tai couch_angry
     tai "Come on,{w=0.2} you couldn't have done it without me."
     
     show sash mad_talking onlayer sash_layer at sash_display
     sash "It's not that difficult of a game,{w=0.2} I think I figured it out myself."
-
-    play bg_noise ["<silence 0.5>", "heartbeat.ogg"] volume 0.5 loop
-
     tai "{i}And{/i} I taught you how to stream,{w=0.2} didn't I?"
-    show tai sus
+    show tai couch_angry_talking
+    play bg_noise ["<silence 0.5>", "heartbeat.ogg"] volume 0.5 loop
     tai "Admit it!{w=0.5} You couldn't have done this without me!"
     show sash sussed_out onlayer sash_layer at sash_display
     sash "What are you talking about?"
@@ -179,10 +192,9 @@ label start:
     show sash sussed_out onlayer sash_layer at sash_display
     sash "Um,{w=0.2} I think you should leave."
 
-    # TODO: CG switches
-    # scene interrogation with dissolve
-    # show sash irritated onlayer sash_layer at right, quarter_size
-    hide tai sus
+    hide tai couch_angry_talking
+    show half_black
+    show tai_recording with dissolve
     tai "I'll leave when you admit Tai Nagawa made you famous."
 
     show sash mad onlayer sash_layer at sash_display
@@ -190,12 +202,13 @@ label start:
 
     show sash extra onlayer sash_layer at sash_display
     sash "{cps=20}Wait...{/cps}{w=0.2} What is that?"
-    # scene interrogation zoom
     show sash flabberghasted onlayer sash_layer at sash_display
-    sash "You're one of my trolls?"
+    hide tai_recording
+    show tai_recording_look
+    sash "That sticker on your phone...{w=0.5} You're one of my trolls?"
 
-    # scene interrogation
-    # TODO: this might just become the same cg with tai looking over at his phone case
+    hide tai_recording_look
+    show tai_recording
     tai "I'd be surprised if I wasn't most of them.{w=0.5} Now,{w=0.2} {cps=15}{i}say it{/i}.{/cps}"
     # Branching path split
     menu:
@@ -248,9 +261,7 @@ label resist_three:
     show sash mad onlayer sash_layer at sash_display
     sash "Whatever,{w=0.1} I'm not listening to this."
 
-    # TODO Cg switches to sash trying to open the door but it's locked
-    # light screen shake for trying to open the door
-
+    hide tai_recording
     # scene doorknob
     show sash sussed_out onlayer sash_layer at sash_display
     sash "W-Wait,{w=0.2} the door's locked?!" with hpunch
@@ -258,13 +269,14 @@ label resist_three:
     tai "{cps=20}Leaving so soon?{/cps}"
     show sash mad_talking onlayer sash_layer at sash_display
     sash "Tai,{w=0.1} don't be stupid.{w=0.3} Let me leave."
-    show sash mad onlayer sash_layer at sash_display
     sash "Let's both walk away,{w=0.2} and I'll pretend this never happened."
 
-    # TODO : HARD CUT back to Tai CG
-
+    show tai_blocking_door with hpunch
+    show vignette with dissolve
     show sash extra onlayer sash_layer at sash_display
-    tai "{b}Bullshit!{/b}{w=0.3} If I let you leave now,{w=0.2} we'll never meet again,{w=0.1} will we?!"
+
+    tai "{b}Bullshit!{/b}{w=0.3}"
+    tai "If I let you leave now,{w=0.2} we'll never meet again,{w=0.1} will we?!"
 
     show sash flabberghasted onlayer sash_layer at sash_display
     tai "{size=*1.5}SAY IT!{/size}"
@@ -276,11 +288,13 @@ label resist_three:
         "Give in.":
             jump ending
 
-# TODO: should time allow, add the secondary joke ending
 label ending:
+    # TODO: make sure this all works when the cgs come in
     stop bg_noise
-
+    scene greenroom
     show sash mad_talking onlayer sash_layer at sash_display
+    hide tai_blocking_door
+    show tai_recording
     sash "Fine!{w=0.5} Whatever!{w=0.5} Tai Nagawa made me famous."
     tai "Say I taught you how to play."
     show sash mad onlayer sash_layer at sash_display
@@ -290,16 +304,18 @@ label ending:
     sash "Tai Nagawa taught me how to play.{w=0.5} He made me famous."
 
     # scene greenroom with dissolve
+    hide vignette
+    hide tai_recording with dissolve
     show sash mad onlayer sash_layer at sash_display
-    show tai sus at center, half_size
+    show tai sus at center, half_size with dissolve
 
     tai "See?{w=0.5} That wasn't so hard now,{w=0.2} was it?"
     show tai neutral
     tai "It was good to see you again.{w=0.5} Later!"
 
+    show bg blackscreen
     play audio "Door Slam.mp3" volume 0.3
     hide tai neutral with dissolve
-    show bg blackscreen
     show sash extra onlayer sash_layer at sash_display
     sash "{cps=20}...{/cps}"
     hide sash extra onlayer sash_layer with dissolve
