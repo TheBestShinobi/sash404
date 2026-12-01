@@ -116,11 +116,14 @@ label start:
     sash "Okay,{w=0.2} okay,{w=0.2} sure.{w=0.5} Fine."
     show tai neutral
     $ renpy.music.set_volume(0.5,channel="bg_noise")
+    show tai watch_looking_at_it
     tai "Meet me outside at five?"
+    show tai watch
     show sash too_smilely onlayer sash_layer at sash_display
     sash "Sure!"
-    hide tai neutral with dissolve
-    # TODO: SWAP WITH SASH UNEASY SPRITE
+    show tai watch_talking
+    tai "Good.{w=0.3} Cya!"
+    hide tai watch_talking with dissolve
     show sash frown onlayer sash_layer at sash_display
     sash "{cps=20}...{/cps}"
 
@@ -239,7 +242,6 @@ label resist_one:
             jump resist_two
         "Give in":
             jump ending
-
     return
 
 label resist_two:
@@ -259,16 +261,18 @@ label resist_two:
             jump ending
 
 label resist_three:
-    play bg_noise "heartbeat.ogg" volume 0.75 loop
+    play bg_noise "heartbeat.ogg" volume 0.6 loop
     show sash frown onlayer sash_layer at sash_display
     sash "Are you obsessed with me or something?"
     tai "You wish."
     show sash mad onlayer sash_layer at sash_display
     sash "Whatever,{w=0.1} I'm not listening to this."
 
+    # TODO: add a doorknob sound effect for this
     hide tai_recording
     show sash doorknob with dissolve
     show sash sussed_out onlayer sash_layer at sash_display
+    play audio "doorknob.ogg" volume 0.75
     sash "W-Wait,{w=0.2} the door's locked?!" with hpunch
     $ renpy.music.set_volume(1,channel="bg_noise")
     tai "{cps=20}Leaving so soon?{/cps}"
@@ -276,8 +280,11 @@ label resist_three:
     sash "Tai,{w=0.1} don't be stupid.{w=0.3} Let me leave."
     sash "Let's both walk away,{w=0.2} and I'll pretend this never happened."
 
+    # TODO: add a slam sound for tai hitting the door
+    play audio "door block.ogg"
+    play bg_noise "heartbeat.ogg" volume 0.75 loop
     show tai_blocking_door with hpunch
-    show vignette with dissolve
+    show vignette
     show sash extra onlayer sash_layer at sash_display
 
     tai "{i}Bullshit!{/i}{w=0.3}"
@@ -294,7 +301,6 @@ label resist_three:
             jump ending
 
 label ending:
-    # TODO: make sure this all works when the cgs come in
     stop bg_noise
     scene greenroom
     show sash mad_talking onlayer sash_layer at sash_display
