@@ -46,6 +46,8 @@ image vignette:
     "vignette.png"
     zoom 1.7
 
+image sash doorknob = "sash door_cg.png"
+
 # GAME START
 label start:
 
@@ -91,11 +93,12 @@ label start:
     sash "Oh my gosh, of course!{w=0.5} Hey! How are you?"
     show tai neutral_closed_mouth
     unknownTai "Good. Good.{w=0.5} Would've thought you forgot about me."
+    show sash confused_smile onlayer sash_layer at sash_display
     sash "No,{w=0.2} I could never forget someone from...{w=1.0} um..."
     unknownTai "Shiltz High?{w=0.5} The gaming club?{w=0.5} {cps=20}...Tai?{/cps}"
     sash "Yes! Yeah, never.{w=0.3} Good to see you!"
     show tai sus
-    tai "Anyway,{w=0.2} I came to see if you wanted to catch up after all this.{w=0.5} Maybe game a little."
+    tai "Anyway,{w=0.2} I work here now,{w=0.1} obviously.{w=0.3} Wanted to catch up after all this.{w=0.5} Maybe game a little."
 
     play audio "heartbeat.ogg" volume 0.75
 
@@ -117,15 +120,16 @@ label start:
     show sash too_smilely onlayer sash_layer at sash_display
     sash "Sure!"
     hide tai neutral with dissolve
-    show sash mad onlayer sash_layer at sash_display
+    # TODO: SWAP WITH SASH UNEASY SPRITE
+    show sash frown onlayer sash_layer at sash_display
     sash "{cps=20}...{/cps}"
 
     stop bg_noise fadeout 2.0
-    hide sash mad onlayer sash_layer
+    hide sash frown onlayer sash_layer
     hide table onlayer foreground
 
     scene hallway with fade
-    show sash mad onlayer sash_layer at sash_display
+    show sash frown onlayer sash_layer at sash_display
     play audio "footsteps.ogg" volume 0.2 fadeout 3.0
     sash "{cps=30}...{/cps}"
 
@@ -151,7 +155,7 @@ label start:
     # TODO: hide sash_selfie with dissolve
 
     # scene hallway with dissolve
-    show sash extra onlayer sash_layer at sash_display
+    show sash frown onlayer sash_layer at sash_display
     sash "{cps=30}...{/cps}"
 
     hide sash onlayer sash_layer
@@ -172,13 +176,14 @@ label start:
     show tai couch_smile
     tai "{cps=20}{i}Our{/i}{/cps} high school gaming club."
     tai "I taught you SnailBlasterz...{w=0.5} That was your whole thing when you started streaming."
-    show sash mad onlayer sash_layer at sash_display
+    show sash frown onlayer sash_layer at sash_display
     sash "That was a long time ago.{w=0.5} I think my career is beyond SnailBlasterz now."
     show tai couch_angry
     tai "Come on,{w=0.2} you couldn't have done it without me."
     
     show sash mad_talking onlayer sash_layer at sash_display
     sash "It's not that difficult of a game,{w=0.2} I think I figured it out myself."
+    show sash mad onlayer sash_layer at sash_display
     tai "{i}And{/i} I taught you how to stream,{w=0.2} didn't I?"
     show tai couch_angry_talking
     play bg_noise ["<silence 0.5>", "heartbeat.ogg"] volume 0.5 loop
@@ -189,11 +194,12 @@ label start:
     tai "I'm talking about you using me to get famous and then leaving me behind!"
     show sash flabberghasted onlayer sash_layer at sash_display
     sash "What the hell?{w=0.5} That's not true at all!"
-    show sash sussed_out onlayer sash_layer at sash_display
+    show sash frown onlayer sash_layer at sash_display
     sash "Um,{w=0.2} I think you should leave."
 
     hide tai couch_angry_talking
     show half_black
+    show sash sussed_out onlayer sash_layer at sash_display
     show tai_recording with dissolve
     tai "I'll leave when you admit Tai Nagawa made you famous."
 
@@ -209,9 +215,9 @@ label start:
 
     hide tai_recording_look
     show tai_recording
-    tai "I'd be surprised if I wasn't most of them.{w=0.5} Now,{w=0.2} {cps=15}{i}say it{/i}.{/cps}"
     # Branching path split
     menu:
+        tai "I'd be surprised if I wasn't most of them.{w=0.5} Now,{w=0.2} {cps=15}{i}say it{/i}.{/cps}"
         "Don't give in":
             jump resist_one
 
@@ -227,8 +233,8 @@ label resist_one:
     tai "Poor little Sash,{w=0.2} throwing a tantrum when she doesn't get her way."
     show sash irritated onlayer sash_layer at sash_display
     sash "You're the one harassing me online with multiple alt accounts!"
-    tai "Say it."
     menu:
+        tai "Say it."
         "Don't give in":
             jump resist_two
         "Give in":
@@ -254,15 +260,14 @@ label resist_two:
 
 label resist_three:
     play bg_noise "heartbeat.ogg" volume 0.75 loop
-    show sash mad_talking onlayer sash_layer at sash_display
+    show sash frown onlayer sash_layer at sash_display
     sash "Are you obsessed with me or something?"
-    sash "When you're acting like this,{w=0.2} you might as well be my biggest fan."
-    tai "You should take me more seriously."
+    tai "You wish."
     show sash mad onlayer sash_layer at sash_display
     sash "Whatever,{w=0.1} I'm not listening to this."
 
     hide tai_recording
-    # scene doorknob
+    show sash doorknob with dissolve
     show sash sussed_out onlayer sash_layer at sash_display
     sash "W-Wait,{w=0.2} the door's locked?!" with hpunch
     $ renpy.music.set_volume(1,channel="bg_noise")
@@ -275,11 +280,11 @@ label resist_three:
     show vignette with dissolve
     show sash extra onlayer sash_layer at sash_display
 
-    tai "{b}Bullshit!{/b}{w=0.3}"
+    tai "{i}Bullshit!{/i}{w=0.3}"
     tai "If I let you leave now,{w=0.2} we'll never meet again,{w=0.1} will we?!"
 
     show sash flabberghasted onlayer sash_layer at sash_display
-    tai "{size=*1.5}SAY IT!{/size}"
+    tai "{size=*2}SAY IT!{/size}"
     menu:
         "Give in.":
             jump ending
@@ -297,7 +302,7 @@ label ending:
     show tai_recording
     sash "Fine!{w=0.5} Whatever!{w=0.5} Tai Nagawa made me famous."
     tai "Say I taught you how to play."
-    show sash mad onlayer sash_layer at sash_display
+    show sash frown onlayer sash_layer at sash_display
     sash "Tai,{w=0.2} come on...{w=0.5} You know that's not entirely true."
     tai "It's {i}my{/i} turn now.{w=0.5} Say it."
     show sash mad_talking onlayer sash_layer at sash_display
@@ -316,8 +321,8 @@ label ending:
     show bg blackscreen
     play audio "Door Slam.mp3" volume 0.3
     hide tai neutral with dissolve
-    show sash extra onlayer sash_layer at sash_display
+    show sash frown onlayer sash_layer at sash_display
     sash "{cps=20}...{/cps}"
-    hide sash extra onlayer sash_layer with dissolve
+    hide sash frown onlayer sash_layer with dissolve
 
     return
