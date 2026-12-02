@@ -1,5 +1,4 @@
-﻿default preferences.text_cps = 50
-define custom_font = "fonts/Lato-Regular.ttf"
+﻿define custom_font = "fonts/Lato-Regular.ttf"
 
 transform half_size: 
     zoom 0.5 #adjust as required
@@ -13,7 +12,6 @@ transform sash_display:
     yalign 0.96
 
 init python:
-
     style.say_dialogue.font = custom_font
     style.say_label.font = custom_font
     renpy.music.register_channel("bg_noise")
@@ -22,7 +20,7 @@ init python:
         if not interact:
             return
 
-        if event == "show":
+        if event == "show" or renpy.get_screen("choice"):
             renpy.music.play(fileName, channel="sound", loop=True)
         elif event == "slow_done" or event == "end":
             renpy.music.stop(channel="sound")
@@ -37,8 +35,8 @@ define fan = Character("Fan", callback=typewriter, cb_fileName="B5.ogg", who_ypo
 define narrator = Character("", callback=typewriter, cb_fileName="B4.ogg", who_ypos=-20)
 
 image phone = "sash_phone_cg.png"
-image tai_recording = "tai phone.png"
-image tai_recording_look = "tai phone_looking_at_phone_cg.png"
+image tai_recording = "tai phone_cg.png"
+image tai_recording_look = "tai phone_looking_at_it_cg.png"
 image tai_blocking_door = "tai block_door_cg.png"
 image half_black = "#00000088"
 image full_black = "#000000"
@@ -50,8 +48,7 @@ image sash doorknob = "sash door_cg.png"
 
 # GAME START
 label start:
-
-    scene greenroom
+    scene greenroom with Fade(0.1, 0.3, 0.6)
     show half_black
     show phone at center with dissolve
     show sash irritated onlayer sash_layer at sash_display
@@ -68,7 +65,7 @@ label start:
     scene meet and greet with fade
     play bg_noise "Convention Crowd.mp3" volume 0.5 loop
     show table onlayer foreground with dissolve
-    show npc 1 at half_size, center:
+    show npc 1 at half_size, center with dissolve:
         ypos 1.1
     show sash too_smilely onlayer sash_layer at sash_display with dissolve
     fan "I'm a huge fan!"
@@ -136,16 +133,16 @@ label start:
     play audio "footsteps.ogg" volume 0.2 fadeout 3.0
     sash "{cps=30}...{/cps}"
 
-    narrator "*tap,{w=0.1} tap*" with vpunch
+    narrator "*tap,{w=0.1} tap*"
     play audio "heartbeat.ogg" volume 0.75
     show sash extra onlayer sash_layer at sash_display
-    sash "{cps=70}Ah!{/cps}"
+    sash "{cps=70}Tai?!{/cps}" with vpunch
     unknownTai "Hey!{w=0.5} You're Sash,{w=0.2} right?"
     show sash confused_smile onlayer sash_layer at sash_display
     sash "Oh, uh, yeah.{w=0.5} Yes, I am."
     fan "Can I get a picture?"
 
-# TODO: display selfie CG here
+    # TODO: display selfie CG here
     hide sash confused_smile onlayer sash_layer
     show half_black
     # TODO: show sash_selfie with dissolve
@@ -157,7 +154,6 @@ label start:
     hide half_black
     # TODO: hide sash_selfie with dissolve
 
-    # scene hallway with dissolve
     show sash frown onlayer sash_layer at sash_display
     sash "{cps=30}...{/cps}"
 
@@ -268,7 +264,6 @@ label resist_three:
     show sash mad onlayer sash_layer at sash_display
     sash "Whatever,{w=0.1} I'm not listening to this."
 
-    # TODO: add a doorknob sound effect for this
     hide tai_recording
     show sash doorknob with dissolve
     show sash sussed_out onlayer sash_layer at sash_display
@@ -280,7 +275,6 @@ label resist_three:
     sash "Tai,{w=0.1} don't be stupid.{w=0.3} Let me leave."
     sash "Let's both walk away,{w=0.2} and I'll pretend this never happened."
 
-    # TODO: add a slam sound for tai hitting the door
     play audio "door block.ogg"
     play bg_noise "heartbeat.ogg" volume 0.75 loop
     show tai_blocking_door with hpunch
@@ -314,18 +308,18 @@ label ending:
     show sash mad_talking onlayer sash_layer at sash_display
     sash "Tai Nagawa taught me how to play.{w=0.5} He made me famous."
 
-    # scene greenroom with dissolve
     hide vignette
     hide tai_recording with dissolve
     show sash mad onlayer sash_layer at sash_display
-    show tai sus at center, half_size with dissolve
+    show tai sus at center, half_size with dissolve:
+        ypos 1.1
 
     tai "See?{w=0.5} That wasn't so hard now,{w=0.2} was it?"
     show tai neutral
     tai "It was good to see you again.{w=0.5} Later!"
 
-    show bg blackscreen
     play audio "Door Slam.mp3" volume 0.3
+    show bg blackscreen with dissolve
     hide tai neutral with dissolve
     show sash frown onlayer sash_layer at sash_display
     sash "{cps=20}...{/cps}"

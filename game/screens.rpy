@@ -299,7 +299,14 @@ screen navigation():
 
         if main_menu:
 
-            textbutton _("Start") action Start()
+            textbutton _("START") action Start():
+                pos (0.13, -2.5)
+
+            textbutton _("LOAD") action ShowMenu("load"):
+                pos(0.13, -2.0)
+            
+            textbutton _("PREFERENCES") action ShowMenu("preferences"):
+                pos(0.13, -1.45)
 
         else:
 
@@ -307,9 +314,9 @@ screen navigation():
 
             textbutton _("Save") action ShowMenu("save")
 
-        textbutton _("Load") action ShowMenu("load")
+            textbutton _("Load") action ShowMenu("load")
 
-        textbutton _("Preferences") action ShowMenu("preferences")
+            textbutton _("Preferences") action ShowMenu("preferences")
 
         if _in_replay:
 
@@ -319,18 +326,28 @@ screen navigation():
 
             textbutton _("Main Menu") action MainMenu()
 
-        textbutton _("About") action ShowMenu("about")
+        if main_menu:
+            textbutton _("ABOUT") action ShowMenu("about"):
+                pos(0.13, -0.9)
 
         if renpy.variant("pc") or (renpy.variant("web") and not renpy.variant("mobile")):
 
             ## Help isn't necessary or relevant to mobile devices.
-            textbutton _("Help") action ShowMenu("help")
+            if main_menu:
+                textbutton _("HELP") action ShowMenu("help"):
+                    pos(0.13, -0.3)
+            else:
+                textbutton _("Help") action ShowMenu("help")
 
         if renpy.variant("pc"):
 
             ## The quit button is banned on iOS and unnecessary on Android and
             ## Web.
-            textbutton _("Quit") action Quit(confirm=not main_menu)
+            if main_menu:
+                textbutton _("QUIT") action Quit(confirm=not main_menu):
+                    pos(0.13, 0.2)
+            else:
+                textbutton _("Quit") action Quit(confirm=not main_menu)
 
 
 style navigation_button is gui_button
@@ -342,6 +359,7 @@ style navigation_button:
 
 style navigation_button_text:
     properties gui.text_properties("navigation_button")
+    font "Roobert-Heavy.otf"
 
 
 ## Main Menu screen ############################################################
@@ -387,7 +405,7 @@ style main_menu_frame:
     xsize 420
     yfill True
 
-    background "gui/overlay/main_menu.png"
+    # background "gui/overlay/main_menu.png"
 
 style main_menu_vbox:
     xalign 1.0
