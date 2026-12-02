@@ -35,9 +35,10 @@ define fan = Character("Fan", callback=typewriter, cb_fileName="B5.ogg", who_ypo
 define narrator = Character("", callback=typewriter, cb_fileName="B4.ogg", who_ypos=-20)
 
 image phone = "sash_phone_cg.png"
+image sash selfie = "sash selfie_cg.png"
 image tai_recording = "tai phone_cg.png"
 image tai_recording_look = "tai phone_looking_at_it_cg.png"
-image tai_blocking_door = "tai block_door_cg.png"
+image tai_blocking_door = "tai blocking_door_cg.png"
 image half_black = "#00000088"
 image full_black = "#000000"
 image vignette:
@@ -142,19 +143,18 @@ label start:
     sash "Oh, uh, yeah.{w=0.5} Yes, I am."
     fan "Can I get a picture?"
 
-    # TODO: display selfie CG here
     hide sash confused_smile onlayer sash_layer
     show half_black
-    # TODO: show sash_selfie with dissolve
+    show sash selfie with dissolve
     sash "Sure thing! Three, two, one..."
     play audio "Camera Click.mp3"
     fan "Thanks!{w=0.3} You rock!"
     sash "No problem. Make sure to catch my next stream!"
     fan "Will do! See you, Sash!"
     hide half_black
-    # TODO: hide sash_selfie with dissolve
-
     show sash frown onlayer sash_layer at sash_display
+    hide sash selfie with dissolve
+
     sash "{cps=30}...{/cps}"
 
     hide sash onlayer sash_layer
@@ -162,29 +162,29 @@ label start:
     play audio "Door Open.mp3"
 
     scene greenroom with fade
-    show tai couch_smile at center
+    show tai couch_cg at center
     show sash confused_smile onlayer sash_layer at sash_display
 
     sash "So,{w=0.2} um,{w=0.2} how have you been?"
-    show tai couch_smile_talking
+    show tai couch_talking_cg
     tai "Okay.{w=0.5} Nothing compared to {i}you{/i},{w=0.2} though.{w=0.5} Seems like you got a pretty nice life."
-    show tai couch_smile
+    show tai couch_cg
     show sash confused_smile onlayer sash_layer at sash_display
     sash "Yeah...{w=0.5} Um,{w=0.2} can you believe all of this?"
     sash "To think it all started with a high school gaming club is crazy."
-    show tai couch_smile
+    show tai couch_talking_cg
     tai "{cps=20}{i}Our{/i}{/cps} high school gaming club."
     tai "I taught you SnailBlasterz...{w=0.5} That was your whole thing when you started streaming."
     show sash frown onlayer sash_layer at sash_display
     sash "That was a long time ago.{w=0.5} I think my career is beyond SnailBlasterz now."
-    show tai couch_angry
+    show tai couch_angry_cg
     tai "Come on,{w=0.2} you couldn't have done it without me."
     
     show sash mad_talking onlayer sash_layer at sash_display
     sash "It's not that difficult of a game,{w=0.2} I think I figured it out myself."
     show sash mad onlayer sash_layer at sash_display
     tai "{i}And{/i} I taught you how to stream,{w=0.2} didn't I?"
-    show tai couch_angry_talking
+    show tai couch_angry_talking_cg
     play bg_noise ["<silence 0.5>", "heartbeat.ogg"] volume 0.5 loop
     tai "Admit it!{w=0.5} You couldn't have done this without me!"
     show sash sussed_out onlayer sash_layer at sash_display
@@ -196,7 +196,7 @@ label start:
     show sash frown onlayer sash_layer at sash_display
     sash "Um,{w=0.2} I think you should leave."
 
-    hide tai couch_angry_talking
+    hide tai couch_angry_talking_cg
     show half_black
     show sash sussed_out onlayer sash_layer at sash_display
     show tai_recording with dissolve
