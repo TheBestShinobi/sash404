@@ -325,4 +325,9 @@ label ending:
     sash "{cps=20}...{/cps}"
     hide sash frown onlayer sash_layer with dissolve
 
+    # THE TEXT IS BLACKKKKKKKKKKKKK
+    centered "{cps=0}{color=#FFFFFF}Written by T.R. & M.M.\nDirected by Rizoku_\nProgramming by Rizoku_ & TheBest_Shinobi{/color}{/cps}" with Fade(0.5, 1.0, 0.5)
+    centered "{cps=0}{color=#FFFFFF}Character Designs by TheBest_Shinobi\nIllustrations by capycinno and TheBest_Shinobi\nBackgrounds and Colouring by jumpyboke, TheBest_Shinobi, and capycinno{/color}{/cps}" with Fade(0.5, 1.0, 0.5)
+    centered "{cps=0}{color=#FFFFFF}Sound Effects from Pro Sound Library{/color}{/cps}" with Fade(0.5, 3.0, 0.5)
+    show bg blackscreen with dissolve
     return
